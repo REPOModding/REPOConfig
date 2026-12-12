@@ -3,6 +3,7 @@
 	<PropertyGroup>
 		<GameBaseDir>E:\SteamLibrary\steamapps\common\REPO</GameBaseDir>
 		<GameAssemblyDir>$(GameBaseDir)\REPO_Data\Managed</GameAssemblyDir>
+        <BepInExDir>$(GameBaseDir)/BepInEx</BepInExDir>
 		<AssemblyVersion>1.3.0</AssemblyVersion>
 		<Version>1.3.0</Version>
 	</PropertyGroup>
@@ -19,7 +20,7 @@
 
     <ItemGroup>
       <Reference Include="0Harmony">
-        <HintPath>$(GameBaseDir)\BepInEx\core\0Harmony.dll</HintPath>
+        <HintPath>$(BepInExDir)\core\0Harmony.dll</HintPath>
       </Reference>
       <Reference Include="Assembly-CSharp">
         <HintPath>$(GameAssemblyDir)\Assembly-CSharp.dll</HintPath>
@@ -31,7 +32,7 @@
         <HintPath>$(GameAssemblyDir)\Autodesk.Fbx.dll</HintPath>
       </Reference>
       <Reference Include="BepInEx">
-        <HintPath>$(GameBaseDir)\BepInEx\core\BepInEx.dll</HintPath>
+        <HintPath>$(BepInExDir)\core\BepInEx.dll</HintPath>
       </Reference>
       <Reference Include="Facepunch.Steamworks.Win64">
         <HintPath>$(GameAssemblyDir)\Facepunch.Steamworks.Win64.dll</HintPath>
@@ -43,19 +44,19 @@
         <HintPath>$(GameAssemblyDir)\Klattersynth.dll</HintPath>
       </Reference>
       <Reference Include="MenuLib">
-        <HintPath>$(GameBaseDir)\BepInEx\plugins\Menu Lib\MenuLib.dll</HintPath>
+        <HintPath>$(BepInExDir)\plugins\REPOModding-MenuLib\MenuLib.dll</HintPath>
       </Reference>
       <Reference Include="Mono.Cecil">
-        <HintPath>$(GameBaseDir)\BepInEx\core\Mono.Cecil.dll</HintPath>
+        <HintPath>$(BepInExDir)\core\Mono.Cecil.dll</HintPath>
       </Reference>
       <Reference Include="Mono.Security">
         <HintPath>$(GameAssemblyDir)\Mono.Security.dll</HintPath>
       </Reference>
       <Reference Include="MonoMod.RuntimeDetour">
-        <HintPath>$(GameBaseDir)\BepInEx\core\MonoMod.RuntimeDetour.dll</HintPath>
+        <HintPath>$(BepInExDir)\core\MonoMod.RuntimeDetour.dll</HintPath>
       </Reference>
       <Reference Include="MonoMod.Utils">
-        <HintPath>$(GameBaseDir)\BepInEx\core\MonoMod.Utils.dll</HintPath>
+        <HintPath>$(BepInExDir)\core\MonoMod.Utils.dll</HintPath>
       </Reference>
       <Reference Include="Newtonsoft.Json">
         <HintPath>$(GameAssemblyDir)\Newtonsoft.Json.dll</HintPath>
