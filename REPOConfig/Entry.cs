@@ -25,6 +25,8 @@ internal sealed class Entry : BaseUnityPlugin
     //internal static ConfigEntry<float> descriptionScrollSpeed;
         
     private static ConfigEntry<bool> showInGame;
+    internal static ConfigEntry<bool> showModIcons;
+    internal static ConfigEntry<bool> showModsWithoutConfigs;
         
     private static void MenuPageMain_StartHook(Action<MenuPageMain> orig, MenuPageMain self)
     {
@@ -72,6 +74,8 @@ internal sealed class Entry : BaseUnityPlugin
             
         /*descriptionScrollSpeed = Config.Bind("General", "Description Scroll Speed", .15f, new ConfigDescription("How fast descriptions scroll. (Seconds per character)", new AcceptableValueRange<float>(0.1f, 2f)));*/
         showInGame = Config.Bind("General", "Show In Game", true, new ConfigDescription(string.Empty, null, ConfigEntryBaseExtensions.HIDE_TAG));
+        showModIcons = Config.Bind("General", "Show Mod Icons", true, new ConfigDescription(string.Empty));
+        showModsWithoutConfigs = Config.Bind("General", "Show Mods Without Configs", true, new ConfigDescription(string.Empty));
 
         if (!showInGame.Value)
             return;
