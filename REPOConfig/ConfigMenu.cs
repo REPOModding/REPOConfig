@@ -120,7 +120,7 @@ internal sealed class ConfigMenu
     private static void CreateModList(REPOPopupPage mainModPage)
     {
         currentModButtons.Clear();
-        foreach (var (guid, pluginInfo) in Chainloader.PluginInfos) {
+        foreach (var pluginInfo in Chainloader.PluginInfos.Values.OrderBy(p => p.Metadata.Name)) {
             List<ConfigEntryBase> configEntryBases = new(pluginInfo.Instance.Config.Count);
             foreach (var (_, configEntryBase) in pluginInfo.Instance.Config) {
                 if (configEntryBase.HasTag(ConfigEntryBaseExtensions.HIDE_TAG) || configEntryBase.HasTag(ConfigEntryBaseExtensions.LEGACY_HIDE_TAG))
@@ -132,7 +132,7 @@ internal sealed class ConfigMenu
             if (!Entry.showModsWithoutConfigs.Value && configEntryBases.Count == 0) continue;
 
             string modName = FixNaming(pluginInfo.Metadata.Name);
-            mainModPage.AddElementToScrollView(parent => MakeModListButton(modName, parent, guid, configEntryBases));
+            mainModPage.AddElementToScrollView(parent => MakeModListButton(modName, parent, pluginInfo.Metadata.GUID, configEntryBases));
         }
     }
 
@@ -161,11 +161,11 @@ internal sealed class ConfigMenu
             }
         }
 
-        if (modName.Length > 24) {
+        if (modName.Length > Entry.nameLengthCutoff.Value) {
             modButton.overrideButtonSize = modButton.GetLabelSize() with { x = 250f };
 
             var repoTextScroller = modButton.labelTMP.gameObject.AddComponent<REPOTextScroller>();
-            repoTextScroller.maxCharacters = 24;
+            repoTextScroller.maxCharacters = Entry.nameLengthCutoff.Value;
             MenuManager.instance.StartCoroutine(repoTextScroller.Animate());
         }
 
@@ -255,7 +255,7 @@ internal sealed class ConfigMenu
                     
             modPage.AddElementToScrollView(scrollView => MenuAPI.CreateREPOSpacer(scrollView, size: new Vector2(0, 10)).rectTransform);
                     
-            CreateModEntries(modPage, configEntryBases.ToArray());
+            CreateModEntries(modPage, configEntryBases);
                         
             modPage.OpenPage(true);
                         
@@ -263,7 +263,7 @@ internal sealed class ConfigMenu
         }
     }
 
-    private static void CreateModEntries(REPOPopupPage modPage, ConfigEntryBase[] configEntryBases)
+    private static void CreateModEntries(REPOPopupPage modPage, IEnumerable<ConfigEntryBase> configEntryBases)
     {
         var sectionGroups = configEntryBases.GroupBy(entry => entry.Definition.Section);
 
@@ -341,15 +341,20 @@ internal sealed class ConfigMenu
     /// <summary>list of mod icons, key is the guid of the mod.</summary>
     private static Dictionary<string, /*(byte[] hash,*/ Sprite /*icon)*/> _modIcons = new(10);
 
-    public static bool TryGetModIcon(string guid, out Sprite sprite) => sprite = GetModIcon(guid);
-    public static Sprite GetModIcon(string guid) {
+    private static bool TryGetModIcon(string guid, out Sprite sprite) => sprite = GetModIcon(guid);
+    private static Sprite GetModIcon(string guid) {
         if (_modIcons.TryGetValue(guid, out var icon)) return icon;
         if (!Chainloader.PluginInfos.TryGetValue(guid, out PluginInfo modInfo)) return null;
         
-        string modDirectory = Path.GetDirectoryName(modInfo.Location);
-        if (modDirectory == null) return null; // mod doesnt have a dll somehow
-        
-        string iconPath = Path.Join(modDirectory, "icon.png");
+        string dllDirectory = Path.GetDirectoryName(modInfo.Location);
+        if (dllDirectory == null) return null; // mod doesnt have a dll somehow
+
+
+        string iconDirectory = dllDirectory;
+        string pluginFolder = Paths.PluginPath;
+        string iconPath = "";
+        while (iconDirectory != pluginFolder && !File.Exists(iconPath = Path.Join(iconDirectory, "icon.png")))
+            iconDirectory = Path.GetDirectoryName(iconDirectory);
 
 
         /* // i decided not to do this because it'd make stuff slower since it'd have to read the file every time even if it doesnt load the sprite, which honestly might be faster than sha1 anyways
@@ -378,6 +383,7 @@ internal sealed class ConfigMenu
         return sprite;
     }
 
+    [Obsolete("REPOConfig doesnt use this anymore", true)]
     private static Dictionary<string, ConfigEntryBase[]> GetModConfigEntries()
     {
         var repoConfigs = new Dictionary<string, ConfigEntryBase[]>();
