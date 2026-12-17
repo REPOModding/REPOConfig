@@ -4,8 +4,8 @@
 		<GameBaseDir>E:\SteamLibrary\steamapps\common\REPO</GameBaseDir>
 		<GameAssemblyDir>$(GameBaseDir)\REPO_Data\Managed</GameAssemblyDir>
         <BepInExDir>$(GameBaseDir)/BepInEx</BepInExDir>
-		<AssemblyVersion>1.3.0</AssemblyVersion>
-		<Version>1.3.0</Version>
+		<AssemblyVersion>1.4.0</AssemblyVersion>
+		<Version>1.4.0</Version>
 	</PropertyGroup>
 	
     <PropertyGroup>
