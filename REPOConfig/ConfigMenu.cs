@@ -37,7 +37,8 @@ internal sealed class ConfigMenu
             new StringConfigEntryStrategy(configEntryStore),
             new BooleanConfigEntryStrategy(configEntryStore),
             new IntConfigEntryStrategy(configEntryStore),
-            new FloatConfigEntryStrategy(configEntryStore)
+            new FloatConfigEntryStrategy(configEntryStore),
+            new KeyCodeConfigEntryStrategy(configEntryStore)
         ];
         
         return strategies.ToDictionary(s => s.TargetType, s => s);
@@ -283,6 +284,8 @@ internal sealed class ConfigMenu
                 return repoLabel.rectTransform;
             });
 
+            Type previousSettingType = null;
+
             foreach (var entry in group)
             {
                 var modName = FixNaming(entry.Definition.Key);
@@ -293,13 +296,17 @@ internal sealed class ConfigMenu
 
                 if (configEntryStrategies.TryGetValue(entry.SettingType, out var strategy))
                 {
-                    modPage.AddElementToScrollView(scrollView => strategy.Execute(scrollView, modName, entry));
+                    var topPadding = entry.HasTag(ConfigEntryBaseExtensions.TOGGLE_HOLD_TAG) && previousSettingType == typeof(KeyCode) ? 1f - modPage.scrollView.spacing : 0f;
+
+                    modPage.AddElementToScrollView(scrollView => strategy.Execute(scrollView, modName, entry), topPadding);
+                    previousSettingType = entry.SettingType;
                     continue;
                 }
 
                 if (entry.SettingType.IsSubclassOf(typeof(Enum)))
                 {
                     HandleEnumEntry(modPage, modName, entry);
+                    previousSettingType = entry.SettingType;
                 }
             }
             

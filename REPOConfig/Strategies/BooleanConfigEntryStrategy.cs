@@ -1,5 +1,6 @@
 ﻿using BepInEx.Configuration;
 using MenuLib;
+using REPOConfig.Extensions;
 using TMPro;
 using UnityEngine;
 
@@ -24,6 +25,10 @@ internal class BooleanConfigEntryStrategy : ConfigEntryStrategy<bool>
             ConfigEntryStore.ChangedEntryValues[entry] = b;
         }, scrollView, defaultValue: entry.Value);
         repoToggle.labelTMP.fontStyle = FontStyles.Normal;
+
+        if (entry.HasTag(ConfigEntryBaseExtensions.TOGGLE_HOLD_TAG))
+            repoToggle.SetKeybindStyle("TOGGLE", "HOLD");
+
         return repoToggle.rectTransform;
     }
 }
