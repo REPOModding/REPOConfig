@@ -16,6 +16,9 @@ internal class IntConfigEntryStrategy : ConfigEntryStrategy<int>
 
     protected override RectTransform Execute(Transform scrollView, string modName, ConfigEntry<int> entry)
     {
+        if (entry.HasTag(ConfigEntryBaseExtensions.INPUT_TAG))
+            return HandleInputEntry(scrollView, modName, entry, TryParseInt);
+
         int min;
         int max;
 
@@ -64,5 +67,10 @@ internal class IntConfigEntryStrategy : ConfigEntryStrategy<int>
         modPage.StartCoroutine(repoSlider.repoTextScroller.Animate());*/
 
         return repoSlider.rectTransform;
+    }
+
+    private static bool TryParseInt(string text, out int value)
+    {
+        return int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out value);
     }
 }

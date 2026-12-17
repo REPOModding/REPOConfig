@@ -16,6 +16,9 @@ internal class FloatConfigEntryStrategy : ConfigEntryStrategy<float>
 
     protected override RectTransform Execute(Transform scrollView, string modName, ConfigEntry<float> entry)
     {
+        if (entry.HasTag(ConfigEntryBaseExtensions.INPUT_TAG))
+            return HandleInputEntry(scrollView, modName, entry, TryParseFloat);
+
         float min, max;
         var precision = 2;
 
@@ -80,5 +83,12 @@ internal class FloatConfigEntryStrategy : ConfigEntryStrategy<float>
 
 
         return repoSlider.rectTransform;
+    }
+
+    private static bool TryParseFloat(string text, out float value)
+    {
+        var isParsed = float.TryParse(text, NumberStyles.Float, CultureInfo.CurrentCulture, out value) || float.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out value);
+
+        return isParsed && float.IsFinite(value);
     }
 }

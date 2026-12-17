@@ -7,7 +7,9 @@ namespace REPOConfig.Extensions
     {
         internal const string HIDE_TAG = "HideFromREPOConfig",
             LEGACY_HIDE_TAG = "HideREPOConfig",
-            STEP_TAG = "REPOConfigStep";
+            STEP_TAG = "REPOConfigStep",
+            INPUT_TAG = "REPOConfigInput",
+            TOGGLE_HOLD_TAG = "REPOConfigToggleHold";
 
         internal static bool HasTag(this ConfigEntryBase entry, string tag) => entry.Description?.Tags?.Contains(tag) == true;
 
