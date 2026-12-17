@@ -27,7 +27,8 @@ internal sealed class Entry : BaseUnityPlugin
     private static ConfigEntry<bool> showInGame;
     internal static ConfigEntry<bool> showModIcons;
     internal static ConfigEntry<bool> showModsWithoutConfigs;
-        
+    internal static ConfigEntry<float> modNameScrollSpeed;
+
     private static void MenuPageMain_StartHook(Action<MenuPageMain> orig, MenuPageMain self)
     {
         var buttonParent = self.transform.Find("LeftTransform/Buttons");
@@ -76,6 +77,7 @@ internal sealed class Entry : BaseUnityPlugin
         showInGame = Config.Bind("General", "Show In Game", true, new ConfigDescription(string.Empty, null, ConfigEntryBaseExtensions.HIDE_TAG));
         showModIcons = Config.Bind("General", "Show Mod Icons", true, new ConfigDescription(string.Empty));
         showModsWithoutConfigs = Config.Bind("General", "Show Mods Without Configs", true, new ConfigDescription(string.Empty));
+        modNameScrollSpeed = Config.Bind("General", "Mod Name Scroll Speed", .25f, new ConfigDescription(string.Empty, new AcceptableValueRange<float>(.01f, 2f)));
 
         if (!showInGame.Value)
             return;

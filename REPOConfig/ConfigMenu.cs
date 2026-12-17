@@ -171,8 +171,8 @@ internal sealed class ConfigMenu
 
             var repoTextScroller = modButton.labelTMP.gameObject.AddComponent<REPOTextScroller>();
             repoTextScroller.maxWidth = MAX_BUTTON_WIDTH - modButton.labelTMP.margin.x - modButton.labelTMP.margin.z;
-            repoTextScroller.scrollingSpeedInSecondsPerCharacter = .22f;
-            repoTextScroller.initialWaitTime = 1.15f;
+            repoTextScroller.scrollingSpeedInSecondsPerCharacter = Entry.modNameScrollSpeed.Value;
+            repoTextScroller.initialWaitTime = 1.25f;
             repoTextScroller.startWaitTime = repoTextScroller.endWaitTime = 1;
             MenuManager.instance.StartCoroutine(repoTextScroller.Animate());
         }
