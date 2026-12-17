@@ -28,6 +28,8 @@ internal sealed class ConfigMenu
     
     private static bool hasPopupMenuOpened;
 
+    private const float MAX_BUTTON_WIDTH = 250f;
+
     private static Dictionary<Type, IConfigEntryStrategy> CreateStrategiesDictionary()
     {
         List<IConfigEntryStrategy> strategies =
@@ -161,11 +163,16 @@ internal sealed class ConfigMenu
             }
         }
 
-        if (modName.Length > Entry.nameLengthCutoff.Value) {
-            modButton.overrideButtonSize = modButton.GetLabelSize() with { x = 250f };
+        var labelSize = modButton.GetLabelSize();
+
+        if (labelSize.x > MAX_BUTTON_WIDTH) {
+            modButton.overrideButtonSize = labelSize with { x = MAX_BUTTON_WIDTH };
 
             var repoTextScroller = modButton.labelTMP.gameObject.AddComponent<REPOTextScroller>();
-            repoTextScroller.maxCharacters = Entry.nameLengthCutoff.Value;
+            repoTextScroller.maxWidth = MAX_BUTTON_WIDTH - modButton.labelTMP.margin.x - modButton.labelTMP.margin.z;
+            repoTextScroller.scrollingSpeedInSecondsPerCharacter = .22f;
+            repoTextScroller.initialWaitTime = 1.15f;
+            repoTextScroller.startWaitTime = repoTextScroller.endWaitTime = 1;
             MenuManager.instance.StartCoroutine(repoTextScroller.Animate());
         }
 
